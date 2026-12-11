@@ -932,14 +932,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 
 /* Toppfält */
-#top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:14px;padding:8px 12px;flex-wrap:wrap}
+#top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 12px;flex-wrap:wrap}
 #top .brand{font-weight:700;font-size:17px;letter-spacing:.3px;display:flex;align-items:center;gap:8px;white-space:nowrap}
 #top .brand i{display:inline-block;width:12px;height:12px;border-radius:50%;background:#e53935;box-shadow:0 0 0 3px rgba(229,57,53,.3)}
 #top label{display:flex;flex-direction:column;font-size:11px;color:#b8c3d1;gap:2px}
 #top input{background:var(--navy2);border:1px solid #3b4b60;color:#fff;border-radius:5px;padding:4px 7px;font-size:13.5px}
 #top input:focus{outline:2px solid #6aa3ff;outline-offset:-1px}
-#metaTitle{width:260px}
-#metaAuthor{width:160px}
+#metaTitle{width:clamp(150px,16vw,260px)}
+#metaAuthor{width:clamp(110px,10vw,160px)}
 .timewrap{display:flex;gap:4px}
 .timewrap button{background:#3b4b60;border:0;color:#fff;border-radius:5px;padding:0 8px;font-size:12px}
 #top .spacer{flex:1}
@@ -949,7 +949,7 @@ button{cursor:pointer}
 #top .actions button.primary{background:#2e7d32;border-color:#3b9a40}
 #top .actions button.primary:hover{background:#368f3b}
 #top .actions .sep{width:1px;background:#46586f;margin:2px 4px}
-#saveState{font-size:11.5px;color:#b8c3d1;white-space:nowrap}
+#saveState{font-size:11.5px;color:#b8c3d1;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
 #saveState.dirty{color:#ffcc80}
 
 /* Mitten */
@@ -1092,11 +1092,65 @@ button{cursor:pointer}
 #mapProblem ul{margin:6px 0;padding-left:20px;font-family:Consolas,monospace;font-size:12.5px}
 
 .lb-dampad{filter:grayscale(1) brightness(1.06) contrast(.92)}
+
+.lb-wind{background:rgba(255,255,255,.95);border-radius:10px;box-shadow:0 1px 6px rgba(0,0,0,.3);padding:5px 10px 5px 5px;display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;line-height:1.25}
+.lb-wind .wc-txt{display:flex;flex-direction:column}.lb-wind .wc-txt b{font-size:14px}.lb-wind .wc-txt span{color:#5f6b7a}
+.lb-wind .wc-empty{padding:6px 8px;text-align:center;color:#5f6b7a}.lb-wind .wc-empty b{color:#1565c0}
+.windnow{display:flex;gap:12px;align-items:center;background:#f4f6f8;border-radius:8px;padding:8px;margin-bottom:8px;font-size:13.5px;line-height:1.45}
+.muted{font-size:12px;color:#5f6b7a}
+.compass8{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin-bottom:6px}
+.compass8 button{border:1px solid #c9d0d9;background:#fff;border-radius:5px;padding:4px 0;font-size:12px;font-weight:600}
+.compass8 button.on{background:#e3edfb;border-color:#1565c0;color:#0d47a1}
+table.fc{width:100%;border-collapse:collapse;font-size:12.5px}
+table.fc th{text-align:left;color:#5f6b7a;font-weight:600;border-bottom:1px solid #e1e5ea;padding:4px}
+table.fc td{padding:4px;border-bottom:1px solid #f0f2f5;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.fc tr[data-fc]{cursor:pointer}table.fc tr[data-fc]:hover{background:#eef4ff}
+.fcarrow{display:inline-block;color:#1565c0;font-weight:700}
+.lb-plume-label{background:none;border:0}
+.lb-plume-label span{position:absolute;white-space:nowrap;text-align:center;font-weight:700;font-size:12.5px;line-height:1.25;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.lb-plume-label small{font-size:11px;font-weight:600}
+.lb-plume-tip{background:none;border:0;cursor:grab}
+.lb-plume-tip>div{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+
+#tabs button{padding:10px 2px;font-size:13px}
+.nobadge{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:27px;border-radius:5px;background:#e53935;color:#fff;font-weight:700;font-size:14px;padding:0 6px}
+.primary-btn{background:#1565c0;color:#fff;border-color:#1565c0}.primary-btn:hover{background:#0d47a1}
+.vtag{font-size:11px;background:#fff3e0;color:#e65100;border-radius:8px;padding:1px 7px;font-weight:600;vertical-align:middle}
+.vers .ver{display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px solid #e1e5ea;border-radius:7px;padding:7px 9px;margin-bottom:6px;font-size:13px}
+.vers .ver.on{border-color:#e65100;background:#fff8f0}
+.vbtns{display:flex;gap:4px;flex:none}
+#viewBanner{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:970;background:#e65100;color:#fff;border-radius:8px;padding:7px 10px 7px 14px;font-size:13px;align-items:center;gap:10px;box-shadow:0 2px 10px rgba(0,0,0,.3);white-space:nowrap}
+#viewBanner .btn{color:#1d2430}
+body.viewing #search{top:56px}
+.lb-grid-lbl{background:none;border:0}
+.lb-grid-lbl span{position:absolute;left:4px;top:3px;font-weight:700;color:rgba(29,36,48,.72);text-shadow:0 0 3px #fff,0 0 3px #fff;white-space:nowrap}
+.lb-grid-edge{background:none;border:0}
+.lb-grid-edge span{position:absolute;font-weight:700;font-size:10px;color:rgba(29,36,48,.8);text-shadow:0 0 3px #fff,0 0 3px #fff;white-space:nowrap}
+.lb-grid-edge.top span{transform:translate(-50%,-110%)}.lb-grid-edge.left span{transform:translate(-115%,-50%)}
+#presentBar,#presentReport{display:none}
+body.present{grid-template-rows:1fr}
+body.present #top,body.present #tools,body.present #side,body.present #status,body.present #search,body.present #hint{display:none!important}
+body.present #main{grid-template-columns:1fr}
+body.present #presentBar{display:flex;position:absolute;top:0;left:0;right:0;z-index:980;background:rgba(31,42,55,.94);color:#fff;padding:10px 16px;align-items:center;justify-content:space-between;gap:12px}
+body.present #presentBar .pt b{font-size:22px;margin-right:14px}body.present #presentBar .pt span{font-size:15px;color:#c9d3df}
+body.present #presentBar .pb{display:flex;gap:6px}
+body.present .leaflet-top{top:56px}
+body.present #presentReport:not([style*="none"]){display:block;position:absolute;top:66px;right:12px;bottom:12px;width:min(380px,32%);z-index:975;background:rgba(255,255,255,.95);border-radius:10px;box-shadow:0 3px 14px rgba(0,0,0,.3);padding:6px 18px;overflow:auto}
+#presentReport h4{margin:14px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:#5f6b7a}
+#presentReport p{margin:0;font-size:16px;line-height:1.45;white-space:pre-wrap}
+body.present .leaflet-right{right:calc(min(380px,32%) + 24px)}
+body.present:has(#presentReport[style*="none"]) .leaflet-right{right:0}
+
+#presentBar .btn{color:#1d2430}
+
+@media (max-width:1500px){#top .actions button{padding:6px 8px}#top .brand{font-size:15px}}
+@media (max-width:1400px){#saveState{max-width:13px}}
 </style>
 </head>
 <body>
 <header id="top">
   <div class="brand"><i></i>Lägesbild</div>
+  <label>Nr<span class="nobadge" id="metaNo">1</span></label>
   <label>Händelse<input id="metaTitle" type="text" placeholder="T.ex. Brand i flerbostadshus, Råby"></label>
   <label>Lägesbild per<span class="timewrap"><input id="metaTime" type="datetime-local"><button id="btnNow" title="Sätt till nuvarande tid">Nu</button></span></label>
   <label>Upprättad av<input id="metaAuthor" type="text" placeholder="Namn / funktion"></label>
@@ -1109,6 +1163,7 @@ button{cursor:pointer}
     <span class="sep"></span>
     <button id="btnPng" title="Exportera kartan som bild">Bild</button>
     <button id="btnPdf" title="Exportera PDF med karta, objektlista och logg">PDF</button>
+    <button id="btnPresent" title="Visa bara kartan, för storbildsskärm i stab">Storbild</button>
     <button id="btnCopy" title="Kopiera kartbilden för att klistra in i t.ex. Word eller Teams">Kopiera bild</button>
   </div>
 </header>
@@ -1123,6 +1178,7 @@ button{cursor:pointer}
     <button data-mode="polygon" title="Rita område/avspärrning (O)"><svg viewBox="0 0 24 24" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8l7-5 9 5-2 11-12 1z"/></svg>Område<kbd>O</kbd></button>
     <button data-mode="rect" title="Rita rektangel (R)"><svg viewBox="0 0 24 24" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="12"/></svg>Rektangel<kbd>R</kbd></button>
     <button data-mode="zone" title="Zon med radie (Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>Zon<kbd>Z</kbd></button>
+    <button data-mode="plume" title="Rökspridning efter vind (S)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 18L20 6v12z" fill="currentColor" fill-opacity=".18" stroke-dasharray="3 2"/><circle cx="4" cy="18" r="2" fill="currentColor"/></svg>Rök<kbd>S</kbd></button>
     <button data-mode="measure" title="Mät avstånd (M)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></svg>Mät<kbd>M</kbd></button>
     <hr>
     <button id="btnUndo" title="Ångra (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Ångra</button>
@@ -1135,6 +1191,9 @@ button{cursor:pointer}
       <div id="searchRes"></div>
     </div>
     <div id="hint"></div>
+    <div id="viewBanner" style="display:none"></div>
+    <div id="presentBar"></div>
+    <div id="presentReport" style="display:none"></div>
     <div id="mapProblem" style="display:none"></div>
   </div>
 
@@ -1142,10 +1201,14 @@ button{cursor:pointer}
     <div id="tabs">
       <button data-tab="obj" class="on">Objekt</button>
       <button data-tab="layers">Lager</button>
+      <button data-tab="wind">Vind</button>
+      <button data-tab="report">Rapport</button>
       <button data-tab="log">Logg</button>
     </div>
     <div class="pane on" id="pane-obj"></div>
     <div class="pane" id="pane-layers"></div>
+    <div class="pane" id="pane-wind"></div>
+    <div class="pane" id="pane-report"></div>
     <div class="pane" id="pane-log"></div>
   </aside>
 </div>
@@ -1153,6 +1216,7 @@ button{cursor:pointer}
 <footer id="status">
   <span>WGS84 <b id="stWgs">–</b></span>
   <span>SWEREF 99 TM <b id="stSweref">–</b></span>
+  <span id="stCellWrap" style="display:none">Ruta <b id="stCell">–</b></span>
   <span class="spacer"></span>
   <span>Karta <select id="basemap">
     <option value="osm">OpenStreetMap</option>
@@ -1622,6 +1686,13 @@ const ICONS = [
   { id: 'bp', name: 'Brytpunkt', group: 'Blåljus', shape: 'square', bg: '#455a64', text: 'BP' },
   { id: 'samv', name: 'Samverkansplats', group: 'Blåljus', shape: 'square', bg: '#00695c', text: 'SAM' },
   { id: 'heli', name: 'Helikopterlandning', group: 'Blåljus', shape: 'circle', bg: '#37474f', text: 'H' },
+  // Kommunen
+  { id: 'tp', name: 'Trygghetspunkt', group: 'Kommunen', shape: 'square', bg: '#00897b', text: 'TP' },
+  { id: 'evak', name: 'Evakueringsplats', group: 'Kommunen', shape: 'square', bg: '#00897b', text: 'EVAK' },
+  { id: 'krisstod', name: 'Krisstöd', group: 'Kommunen', shape: 'square', bg: '#00897b', text: 'KS' },
+  { id: 'kstab', name: 'Kommunal stab', group: 'Kommunen', shape: 'square', bg: '#004d40', text: 'STAB' },
+  { id: 'klp', name: 'Kommunal ledningsplats', group: 'Kommunen', shape: 'square', bg: '#004d40', text: 'KLP' },
+  { id: 'kres', name: 'Kommunal resurs', group: 'Kommunen', shape: 'circle', bg: '#00897b', text: 'KOM' },
   // Egen
   { id: 'egen', name: 'Egen symbol', group: 'Egen', shape: 'square', bg: '#424242', text: 'TXT', custom: true }
 ];
@@ -1663,8 +1734,9 @@ function defaultLayers() {
 function newState() {
   return {
     app: 'lagesbild', version: 1,
-    meta: { title: '', time: nowLocal(), author: localStorage.getItem('lb-author') || '' },
-    layers: defaultLayers(), activeLayer: 'l1', autoSort: true, features: [], log: [], basemap: 'osm', view: null
+    meta: { title: '', time: nowLocal(), author: localStorage.getItem('lb-author') || '', no: 1 },
+    layers: defaultLayers(), activeLayer: 'l1', autoSort: true, features: [], log: [], basemap: 'osm', view: null,
+    report: { lage: '', atgarder: '', prognos: '', behov: '' }, versions: [], grid: { on: false, size: 250, origin: null }
   };
 }
 let state = newState();
@@ -1682,6 +1754,9 @@ let pathEdit = 'shape';
 const groups = {};
 let rendered = {};
 
+let viewing = null; // { idx, live } när en äldre version visas
+const canEdit = () => mode === 'select' && !viewing;
+function blockedByView() { if (!viewing) return false; toast('Du tittar på en äldre version. Gå tillbaka till aktuell lägesbild för att ändra.', true); return true; }
 const snap = () => JSON.stringify({ layers: state.layers, features: state.features, activeLayer: state.activeLayer });
 const featById = id => state.features.find(f => f.id === id);
 const layerById = id => state.layers.find(l => l.id === id);
@@ -1692,6 +1767,7 @@ function addLog(msg, manual = false) {
   renderLog();
 }
 function commit(msg) {
+  if (viewing) return;
   if (prevSnap !== null) { undoStack.push(prevSnap); if (undoStack.length > 80) undoStack.shift(); }
   prevSnap = snap();
   if (msg) addLog(msg);
@@ -1700,6 +1776,7 @@ function commit(msg) {
   renderLayers();
 }
 function undo() {
+  if (blockedByView()) return;
   if (!undoStack.length) { toast('Det finns inget mer att ångra.'); return; }
   const s = JSON.parse(undoStack.pop());
   state.layers = s.layers; state.features = s.features; state.activeLayer = s.activeLayer;
@@ -1712,7 +1789,7 @@ function undo() {
 
 /* ---------------- Beskrivningar ---------------- */
 function typeName(f) {
-  return { icon: iconDef(f).name, text: 'Textruta', line: f.arrow ? 'Pil' : 'Linje', polygon: 'Område', zone: 'Zon' }[f.type];
+  return { icon: iconDef(f).name, text: 'Textruta', line: f.arrow ? 'Pil' : 'Linje', polygon: 'Område', zone: 'Zon', plume: 'Rökspridning' }[f.type];
 }
 function describe(f) {
   switch (f.type) {
@@ -1720,6 +1797,7 @@ function describe(f) {
     case 'text': return `textruta ”${trunc(f.text, 30)}”`;
     case 'line': return (f.arrow ? 'pil' : 'linje') + (f.label ? ` ”${trunc(f.label, 30)}”` : '');
     case 'polygon': return `område ”${trunc(f.label || 'utan namn', 30)}”`;
+    case 'plume': return `rökspridning ${fmtDist(f.length)} mot ${compass((f.dirFrom + 180) % 360)}` + (f.label ? ` ”${trunc(f.label, 30)}”` : '');
     case 'zone': return `zon ${f.radii.join('/')} m` + (f.label ? ` ”${trunc(f.label, 30)}”` : '');
   }
   return 'objekt';
@@ -1763,6 +1841,32 @@ const GK = (() => {
 })();
 const fmtSweref = (lat, lng) => { const [N, E] = GK.toGrid(lat, lng); return `N ${Math.round(N)}  E ${Math.round(E)}`; };
 const fmtWgs = (lat, lng) => `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+
+/* ---------------- Vind ---------------- */
+const COMPASS = ['N', 'NNO', 'NO', 'ONO', 'O', 'OSO', 'SO', 'SSO', 'S', 'SSV', 'SV', 'VSV', 'V', 'VNV', 'NV', 'NNV'];
+const compass = d => COMPASS[Math.round((((d % 360) + 360) % 360) / 22.5) % 16];
+const fmtMs = v => (Math.round(v * 10) / 10).toString().replace('.', ',') + ' m/s';
+function destPoint(ll, brg, dist) {
+  const R = 6371008.8, rad = Math.PI / 180, d = dist / R, b = brg * rad, la = ll[0] * rad, lo = ll[1] * rad;
+  const la2 = Math.asin(Math.sin(la) * Math.cos(d) + Math.cos(la) * Math.sin(d) * Math.cos(b));
+  const lo2 = lo + Math.atan2(Math.sin(b) * Math.sin(d) * Math.cos(la), Math.cos(d) - Math.sin(la) * Math.sin(la2));
+  return [la2 / rad, lo2 / rad];
+}
+function bearing(a, b) {
+  const rad = Math.PI / 180, la1 = a[0] * rad, la2 = b[0] * rad, dl = (b[1] - a[1]) * rad;
+  return (Math.atan2(Math.sin(dl) * Math.cos(la2), Math.cos(la1) * Math.sin(la2) - Math.sin(la1) * Math.cos(la2) * Math.cos(dl)) / rad + 360) % 360;
+}
+// Spridningsvinkel: lugnt väder = bred plym, hård vind = smal plym (grov tumregel för visualisering)
+const autoSpread = v => v == null ? 40 : v < 1.5 ? 70 : v < 3 ? 50 : v < 6 ? 36 : v < 10 ? 28 : 22;
+function plumeGeom(f) {
+  const to = (f.dirFrom + 180) % 360, half = f.spread / 2, L = f.length;
+  const bands = [1, 2 / 3, 1 / 3].map(fr => {
+    const pts = [f.center];
+    for (let i = 0; i <= 16; i++) pts.push(destPoint(f.center, to - half + f.spread * i / 16, L * fr));
+    return pts;
+  });
+  return { to, bands, tip: destPoint(f.center, to, L), shaft: destPoint(f.center, to, L * 0.92), lbl: destPoint(f.center, to, L * 1.06) };
+}
 
 /* ---------------- Karta ---------------- */
 const BASEMAPS = {
@@ -1854,7 +1958,7 @@ function makeZone(f) {
   const radii = [...f.radii].sort((a, b) => b - a);
   grp._circles = radii.map(r => L.circle(f.center, { radius: r, color: f.color, weight: 2.5, fillColor: f.color, fillOpacity: 0.07, dashArray: '9 6' }).addTo(grp));
   grp._labels = radii.map(r => L.marker(offsetNorth(f.center, r), { interactive: false, keyboard: false, icon: L.divIcon({ className: 'lb-zone-label', iconSize: null, html: `<span style="color:${f.color}">${r} m</span>` }) }).addTo(grp));
-  grp._center = L.marker(f.center, { draggable: mode === 'select', keyboard: false, zIndexOffset: 400, icon: L.divIcon({ className: 'lb-zone-center', iconSize: [16, 16], iconAnchor: [8, 8], html: `<div style="border-color:${f.color}"></div>${f.label ? `<span style="color:${f.color}">${esc(f.label)}</span>` : ''}` }) }).addTo(grp);
+  grp._center = L.marker(f.center, { draggable: canEdit(), keyboard: false, zIndexOffset: 400, icon: L.divIcon({ className: 'lb-zone-center', iconSize: [16, 16], iconAnchor: [8, 8], html: `<div style="border-color:${f.color}"></div>${f.label ? `<span style="color:${f.color}">${esc(f.label)}</span>` : ''}` }) }).addTo(grp);
   grp._fit = () => { if (!grp._map) return; const c = map.latLngToContainerPoint(f.center); let lastPx = -1e9; [...radii].reverse().forEach(r => { const i = radii.indexOf(r); const px = c.distanceTo(map.latLngToContainerPoint(offsetNorth(f.center, r))); const ok = px - lastPx >= 16 && px >= 14; if (ok) lastPx = px; const el = grp._labels[i].getElement(); if (el) el.style.display = ok ? '' : 'none'; }); };
   grp.on('add', () => setTimeout(grp._fit, 0));
   grp._center.on('drag', e => { const ll = e.target.getLatLng(); grp._circles.forEach(c => c.setLatLng(ll)); grp._labels.forEach((m, i) => m.setLatLng(offsetNorth(ll, radii[i]))); });
@@ -1862,6 +1966,23 @@ function makeZone(f) {
   return grp;
 }
 
+function makePlume(f) {
+  const grp = L.featureGroup();
+  const g = plumeGeom(f);
+  grp._bands = g.bands.map((pts, i) => L.polygon(pts, { color: f.color, weight: i === 0 ? 2 : 0, dashArray: i === 0 ? '8 6' : null, fillColor: f.color, fillOpacity: 0.13, lineJoin: 'round' }).addTo(grp));
+  grp._shaft = L.polyline([f.center, g.shaft], { color: f.color, weight: 3, opacity: .85, dashArray: '2 7', lineCap: 'round', interactive: false }).addTo(grp);
+  const lblHtml = () => { const to = ((f.dirFrom + 180) % 360) * Math.PI / 180; const dx = Math.sin(to), dy = -Math.cos(to); return `<span style="color:${f.color};transform:translate(${-50 + dx * 50}%,${-50 + dy * 60}%)">${esc(f.label || 'Rökspridning')}<br><small>${fmtDist(f.length)} · vind ${f.speed != null ? fmtMs(f.speed) + ' ' : ''}från ${compass(f.dirFrom)}</small></span>`; };
+  grp._tipLbl = L.marker(g.lbl, { interactive: false, keyboard: false, icon: L.divIcon({ className: 'lb-plume-label', iconSize: null, html: lblHtml() }) }).addTo(grp);
+  grp._center = L.marker(f.center, { draggable: canEdit(), keyboard: false, zIndexOffset: 400, icon: L.divIcon({ className: 'lb-zone-center', iconSize: [16, 16], iconAnchor: [8, 8], html: `<div style="border-color:${f.color}"></div>` }) }).addTo(grp);
+  grp._tip = L.marker(g.tip, { draggable: canEdit(), keyboard: false, zIndexOffset: 450, title: 'Dra för att ändra riktning och längd', icon: L.divIcon({ className: 'lb-plume-tip', iconSize: [18, 18], iconAnchor: [9, 9], html: `<div style="border-color:${f.color}"></div>` }) }).addTo(grp);
+  const redraw = () => { const g2 = plumeGeom(f); grp._bands.forEach((b, i) => b.setLatLngs(g2.bands[i])); grp._shaft.setLatLngs([f.center, g2.shaft]); grp._tipLbl.setLatLng(g2.lbl); grp._tipLbl.setIcon(L.divIcon({ className: 'lb-plume-label', iconSize: null, html: lblHtml() })); return g2; };
+  grp._center.on('drag', e => { const ll = e.target.getLatLng(); f.center = [ll.lat, ll.lng]; const g2 = redraw(); grp._tip.setLatLng(g2.tip); });
+  grp._center.on('dragend', () => { commit('Flyttade ' + describe(f)); if (selectedId === f.id) renderPanel(); });
+  grp._tip.on('dragstart', () => select(f.id));
+  grp._tip.on('drag', e => { const ll = e.target.getLatLng(); const t = [ll.lat, ll.lng]; f.length = Math.max(20, Math.round(L.latLng(f.center).distanceTo(ll))); f.dirFrom = Math.round((bearing(f.center, t) + 180) % 360); f.follow = false; redraw(); });
+  grp._tip.on('dragend', () => { commit('Ändrade ' + describe(f)); if (selectedId === f.id) renderPanel(); });
+  return grp;
+}
 function unrender(id) {
   const r = rendered[id]; if (!r) return;
   if (r instanceof L.Polyline) try { if (r.pm && r.pm.enabled && r.pm.enabled()) r.pm.disable(); } catch (e) { }
@@ -1873,8 +1994,8 @@ function renderFeature(f) {
   unrender(f.id);
   if (!layerById(f.layerId)) f.layerId = state.layers[0].id;
   let lyr;
-  if (f.type === 'icon') lyr = L.marker(f.latlng, { icon: makeIcon(f), draggable: mode === 'select', keyboard: false, riseOnHover: true, zIndexOffset: 500 });
-  else if (f.type === 'text') lyr = L.marker(f.latlng, { icon: makeText(f), draggable: mode === 'select', keyboard: false, zIndexOffset: 1000 });
+  if (f.type === 'icon') lyr = L.marker(f.latlng, { icon: makeIcon(f), draggable: canEdit(), keyboard: false, riseOnHover: true, zIndexOffset: 500 });
+  else if (f.type === 'text') lyr = L.marker(f.latlng, { icon: makeText(f), draggable: canEdit(), keyboard: false, zIndexOffset: 1000 });
   else if (f.type === 'line') {
     lyr = L.polyline(f.latlngs, { color: f.color, weight: f.weight, dashArray: f.dash ? dashFor(f.weight) : null, lineCap: f.dash ? 'butt' : 'round', lineJoin: 'round' });
     if (f.arrow) lyr.on('add', () => applyArrow(lyr, f.color));
@@ -1885,6 +2006,7 @@ function renderFeature(f) {
     if (f.label) lyr.bindTooltip(esc(f.label), { permanent: true, direction: 'center', className: 'lb-area-label' });
   }
   else if (f.type === 'zone') lyr = makeZone(f);
+  else if (f.type === 'plume') lyr = makePlume(f);
   if (!lyr) return;
   lyr.on('click', ev => { if (mode === 'select') { L.DomEvent.stopPropagation(ev); select(f.id); } });
   if (f.type === 'icon' || f.type === 'text') {
@@ -1916,8 +2038,8 @@ function applySelection() {
   const f = featById(selectedId), r = rendered[selectedId];
   if (!f || !r) return;
   if (f.type === 'icon' || f.type === 'text') { const el = r.getElement(); el && el.classList.add('lb-sel'); }
-  else if (f.type === 'zone') { const el = r._center.getElement(); el && el.classList.add('lb-sel'); }
-  else if (map.hasLayer(r)) {
+  else if (f.type === 'zone' || f.type === 'plume') { const el = r._center.getElement(); el && el.classList.add('lb-sel'); }
+  else if (map.hasLayer(r) && !viewing) {
     try {
       if (pathEdit === 'move') r.pm.enableLayerDrag(); else r.pm.enable({ allowSelfIntersection: true, snappable: false });
       const upd = () => {
@@ -1941,6 +2063,7 @@ function select(id) {
 
 /* ---------------- Skapa / ta bort ---------------- */
 function addFeature(f, msg) {
+  if (blockedByView()) return null;
   f.id = uid(); f.layerId = f.layerId || autoLayer(f); f.comment = f.comment || '';
   f.created = new Date().toISOString(); f.createdBy = user();
   state.features.push(f);
@@ -1952,11 +2075,12 @@ function autoLayer(f) {
   if (state.autoSort === false) return state.activeLayer;
   let t = null;
   if (f.type === 'icon') t = iconDef(f).group === 'Händelse och risk' ? 'l1' : 'l2';
-  else if (f.type === 'polygon' || f.type === 'zone' || f.type === 'line') t = 'l3';
+  else if (f.type === 'polygon' || f.type === 'zone' || f.type === 'line' || f.type === 'plume') t = 'l3';
   else if (f.type === 'text') t = 'l4';
   return t && layerById(t) ? t : state.activeLayer;
 }
 function deleteFeature(id) {
+  if (blockedByView()) return;
   const f = featById(id); if (!f) return;
   unrender(id);
   state.features = state.features.filter(x => x.id !== id);
@@ -1975,10 +2099,12 @@ const HINTS = {
   polygon: 'Klicka ut områdets hörn. Klicka på första punkten eller dubbelklicka för att stänga.',
   rect: 'Klicka i ett hörn och sedan i motsatt hörn.',
   zone: 'Klicka på kartan där zonens mittpunkt ska vara.',
+  plume: 'Klicka på brandplatsen. Rökspridningen ritas efter aktuell vind – dra i spetsen för att justera.',
   measure: 'Klicka för att mäta. Dubbelklicka för att avsluta en mätning. Esc rensar.'
 };
 let drawKind = null;
 function setMode(m) {
+  if (m !== 'select' && blockedByView()) return;
   if (map.pm.globalDrawModeEnabled && map.pm.globalDrawModeEnabled()) map.pm.disableDraw();
   if (mode === 'measure' && m !== 'measure') clearMeasure();
   mode = m; drawKind = null;
@@ -1987,8 +2113,7 @@ function setMode(m) {
   $('#hint').textContent = HINTS[m] || '';
   if (m === 'select') map.doubleClickZoom.enable(); else map.doubleClickZoom.disable();
   for (const [id, r] of Object.entries(rendered)) {
-    const t = r._center || r;
-    if (t.dragging) { m === 'select' ? t.dragging.enable() : t.dragging.disable(); }
+    for (const t of [r._center || r, r._tip].filter(Boolean)) if (t.dragging) { canEdit() ? t.dragging.enable() : t.dragging.disable(); }
   }
   if (m !== 'select') select(null);
   if (['arrow', 'line', 'polygon', 'rect'].includes(m)) {
@@ -2047,6 +2172,12 @@ map.on('click', e => {
     const f = addFeature({ type: 'zone', center: ll, radii: [50, 100, 300], color: '#d32f2f', label: '' });
     setMode('select'); select(f.id);
   }
+  else if (mode === 'plume') {
+    const w = state.wind;
+    const f = addFeature({ type: 'plume', center: ll, dirFrom: w ? Math.round(w.dir) : 225, speed: w ? w.speed : null, length: 1000, spread: autoSpread(w && w.speed), spreadAuto: true, follow: true, color: '#616161', label: 'Rökspridning' });
+    setMode('select'); select(f.id);
+    if (!w) fetchWind(ll, true);
+  }
   else if (mode === 'measure') measClick(e.latlng, e);
 });
 
@@ -2095,13 +2226,14 @@ let rafPending = false, lastMove = null;
 map.on('mousemove', e => {
   lastMove = e.latlng;
   if (rafPending) return; rafPending = true;
-  requestAnimationFrame(() => { rafPending = false; $('#stWgs').textContent = fmtWgs(lastMove.lat, lastMove.lng); $('#stSweref').textContent = fmtSweref(lastMove.lat, lastMove.lng); });
+  requestAnimationFrame(() => { rafPending = false; $('#stWgs').textContent = fmtWgs(lastMove.lat, lastMove.lng); $('#stSweref').textContent = fmtSweref(lastMove.lat, lastMove.lng); const c = state.grid.on ? gridCell(lastMove.lat, lastMove.lng) : null; $('#stCellWrap').style.display = c ? '' : 'none'; if (c) $('#stCell').textContent = c; });
 });
 map.on('zoomend', () => { $('#stZoom').textContent = map.getZoom(); Object.values(rendered).forEach(r => r._fit && r._fit()); });
 map.on('moveend', () => { state.view = { center: [map.getCenter().lat, map.getCenter().lng], zoom: map.getZoom() }; scheduleAutosave(true); });
 map.on('contextmenu', e => {
   const w = fmtWgs(e.latlng.lat, e.latlng.lng), s = fmtSweref(e.latlng.lat, e.latlng.lng);
-  const html = `<div class="coordpop"><b>WGS84</b>${w}<button data-copy="${w}">Kopiera</button><br><b>SWEREF 99 TM</b>${s}<button data-copy="${s}">Kopiera</button></div>`;
+  const cell = state.grid.on ? gridCell(e.latlng.lat, e.latlng.lng) : null;
+  const html = `<div class="coordpop">${cell ? `<b>Ruta</b>${cell}<br>` : ''}<b>WGS84</b>${w}<button data-copy="${w}">Kopiera</button><br><b>SWEREF 99 TM</b>${s}<button data-copy="${s}">Kopiera</button></div>`;
   L.popup({ closeButton: true, autoPan: false }).setLatLng(e.latlng).setContent(html).openOn(map);
 });
 document.addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (b) { copyText(b.dataset.copy); toast('Koordinaten är kopierad.'); } });
@@ -2131,6 +2263,8 @@ function goTo(lat, lng) {
 async function doSearch(q) {
   const res = $('#searchRes');
   q = q.trim(); if (!q) { res.innerHTML = ''; return; }
+  const gc = state.grid.on && gridCellCenter(q);
+  if (gc) { res.innerHTML = ''; goTo(gc[0], gc[1]); return; }
   const c = parseCoord(q);
   if (c) { res.innerHTML = ''; goTo(c[0], c[1]); return; }
   res.innerHTML = '<div class="msg">Söker…</div>';
@@ -2169,7 +2303,7 @@ const seg = (prop, cur, opts) => `<div class="seg" data-segprop="${prop}">${opts
 const fld = (label, inner) => `<div class="fld"><span>${label}</span>${inner}</div>`;
 
 function renderPalette() {
-  const groupsOrder = ['Händelse och risk', 'Blåljus', 'Egen'];
+  const groupsOrder = ['Händelse och risk', 'Blåljus', 'Kommunen', 'Egen'];
   let h = '<h3>Placera ikon</h3>';
   for (const g of groupsOrder) {
     h += `<h4>${g}</h4><div class="pal">` + ICONS.filter(i => i.group === g).map(i => `<button data-icon="${i.id}" class="${palIcon === i.id ? 'on' : ''}" title="${esc(i.name)}">${iconSVG(i.custom ? { ...i, bg: palCColor, text: ($('#palCText') && $('#palCText').value) || 'TXT' } : i, 32)}<span>${esc(i.name)}</span></button>`).join('') + '</div>';
@@ -2210,7 +2344,7 @@ function renderPanel() {
   if (!f) { p.innerHTML = helpHTML(); return; }
   let h = `<h3>${esc(typeName(f))}</h3>`;
   if (f.type === 'icon') {
-    h += fld('Symbol', `<select data-prop="icon">${['Händelse och risk', 'Blåljus', 'Egen'].map(g => `<optgroup label="${g}">${ICONS.filter(i => i.group === g).map(i => `<option value="${i.id}" ${i.id === f.icon ? 'selected' : ''}>${esc(i.name)}</option>`).join('')}</optgroup>`).join('')}</select>`);
+    h += fld('Symbol', `<select data-prop="icon">${['Händelse och risk', 'Blåljus', 'Kommunen', 'Egen'].map(g => `<optgroup label="${g}">${ICONS.filter(i => i.group === g).map(i => `<option value="${i.id}" ${i.id === f.icon ? 'selected' : ''}>${esc(i.name)}</option>`).join('')}</optgroup>`).join('')}</select>`);
     if (f.icon === 'egen') {
       h += fld('Text i symbolen (max 4 tecken)', `<input type="text" maxlength="4" data-prop="cText" value="${esc(f.cText || 'TXT')}">`);
       h += fld('Färg', swatches('cColor', f.cColor || '#424242'));
@@ -2247,6 +2381,17 @@ function renderPanel() {
     h += fld('Färg', swatches('color', f.color));
     h += `<div class="info">Dra i mittpunkten för att flytta zonen.</div>`;
   }
+  else if (f.type === 'plume') {
+    const to = (f.dirFrom + 180) % 360;
+    h += fld('Etikett', `<input type="text" data-prop="label" value="${esc(f.label || '')}" placeholder="T.ex. Rökspridning brand Råby">`);
+    h += fld('Följ aktuell vind', seg('follow', String(!!f.follow), [['true', 'Ja'], ['false', 'Nej, låst']]));
+    h += fld(`Vinden blåser från (${Math.round(f.dirFrom)}° ${compass(f.dirFrom)})`, `<div class="compass8">${['N', 'NO', 'O', 'SO', 'S', 'SV', 'V', 'NV'].map((c, i) => `<button data-dir="${i * 45}" class="${Math.round(f.dirFrom) === i * 45 ? 'on' : ''}">${c}</button>`).join('')}</div><input type="range" min="0" max="359" step="1" data-prop="dirFrom" value="${Math.round(f.dirFrom)}" style="width:100%">`);
+    h += fld('Vindhastighet (m/s)', `<input type="number" min="0" max="60" step="0.5" data-prop="speed" value="${f.speed ?? ''}" placeholder="okänd">`);
+    h += fld(`Längd (${fmtDist(f.length)})`, `<input type="range" min="100" max="10000" step="50" data-prop="length" value="${f.length}" style="width:100%">`);
+    h += fld(`Spridningsvinkel (${Math.round(f.spread)}°)`, `<input type="range" min="10" max="120" step="2" data-prop="spread" value="${f.spread}" style="width:100%">`);
+    h += fld('Färg', swatches('color', f.color));
+    h += `<div class="info">Röken driver mot <b>${compass(to)}</b> (${Math.round(to)}°). Dra i den vita spetsen för att ändra riktning och längd. Formen är en förenklad bild av spridningen – ingen beräkning av halter.</div>`;
+  }
   if (f.type === 'line' || f.type === 'polygon') h += fld('Redigera på kartan', `<div class="seg" id="pathEdit"><button data-v="shape" class="${pathEdit === 'shape' ? 'on' : ''}">Ändra form</button><button data-v="move" class="${pathEdit === 'move' ? 'on' : ''}">Flytta hela</button></div>`);
   h += fld('Lager', `<select data-prop="layerId">${state.layers.map(l => `<option value="${l.id}" ${l.id === f.layerId ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</select>`);
   h += fld('Kommentar', `<textarea data-prop="comment" rows="3" placeholder="Visas i objektlistan i PDF-exporten">${esc(f.comment || '')}</textarea>`);
@@ -2254,13 +2399,18 @@ function renderPanel() {
   h += `<div class="meta-line">Skapad ${fmtLogTime(f.created)}${f.createdBy ? ' av ' + esc(f.createdBy) : ''}</div>`;
   p.innerHTML = h;
   bindPanel(f);
+  if (viewing) p.querySelectorAll('input,select,textarea,button').forEach(el => { if (el.id !== 'objCenter') el.disabled = true; });
 }
 
 function setProp(f, prop, raw) {
   let v = raw;
   if (prop === 'weight') v = +raw;
+  else if (prop === 'dirFrom' || prop === 'length' || prop === 'spread') { v = +raw; if (prop === 'spread') f.spreadAuto = false; if (prop === 'dirFrom') f.follow = false; }
+  else if (prop === 'speed') { v = raw === '' ? null : +String(raw).replace(',', '.'); if (f.spreadAuto !== false) f.spread = autoSpread(v); }
+  else if (prop === 'follow') { v = raw === 'true'; if (v && state.wind) { f.dirFrom = Math.round(state.wind.dir); f.speed = state.wind.speed; if (f.spreadAuto !== false) f.spread = autoSpread(f.speed); } }
   else if (prop === 'fillOpacity') v = +raw;
   else if (prop === 'arrow' || prop === 'dash' || prop === 'bg') v = raw === 'true';
+  if (prop === 'follow') { f.follow = v; return true; }
   else if (prop === 'radii') { v = String(raw).split(/[,;\s]+/).map(x => Math.round(parseFloat(x.replace(',', '.')))).filter(x => x > 0 && x < 100000); v = [...new Set(v)].sort((a, b) => a - b); if (!v.length) return false; }
   else if (prop === 'cText') v = String(raw).slice(0, 4);
   if (prop === 'layerId') { f.layerId = v; renderFeature(f); return true; }
@@ -2273,12 +2423,12 @@ function bindPanel(f) {
   const rerender = () => { renderFeature(f); };
   p.querySelectorAll('[data-prop]').forEach(el => {
     const prop = el.dataset.prop;
-    const live = el.tagName === 'SELECT' ? null : () => { if (setProp(f, prop, el.value)) rerender(); if (el.type === 'range') { const s = el.closest('.fld').querySelector('span'); s.textContent = s.textContent.replace(/\(.*\)/, prop === 'fillOpacity' ? `(${Math.round(el.value * 100)} %)` : `(${el.value})`); } };
+    const live = el.tagName === 'SELECT' ? null : () => { if (setProp(f, prop, el.value)) rerender(); if (el.type === 'range') { const s = el.closest('.fld').querySelector('span'); s.textContent = s.textContent.replace(/\(.*\)/, prop === 'fillOpacity' ? `(${Math.round(el.value * 100)} %)` : prop === 'length' ? `(${fmtDist(+el.value)})` : prop === 'spread' ? `(${el.value}°)` : prop === 'dirFrom' ? `(${el.value}° ${compass(+el.value)})` : `(${el.value})`); } };
     if (live) el.addEventListener('input', live);
     el.addEventListener('change', () => {
       if (el.tagName === 'SELECT') { if (setProp(f, prop, el.value)) rerender(); }
       commit((prop === 'layerId' ? 'Flyttade ' + describe(f) + ' till lager ' + layerById(f.layerId).name : prop === 'comment' ? 'Kommenterade ' + describe(f) : 'Ändrade ' + describe(f)));
-      if (['icon', 'arrow', 'radii', 'layerId'].includes(prop)) renderPanel();
+      if (['icon', 'arrow', 'radii', 'layerId', 'dirFrom', 'speed', 'follow', 'length', 'spread'].includes(prop)) renderPanel();
     });
   });
   p.querySelectorAll('[data-segprop]').forEach(sg => sg.querySelectorAll('button').forEach(b => b.onclick = () => {
@@ -2297,6 +2447,7 @@ function bindPanel(f) {
     lastAreaPreset = a.id;
     rerender(); commit('Ändrade ' + describe(f)); renderPanel();
   });
+  p.querySelectorAll('.compass8 button').forEach(b => b.onclick = () => { f.dirFrom = +b.dataset.dir; f.follow = false; rerender(); commit('Ändrade ' + describe(f)); renderPanel(); });
   p.querySelectorAll('#pathEdit button').forEach(b => b.onclick = () => { pathEdit = b.dataset.v; applySelection(); renderPanel(); });
   $('#objDel').onclick = () => deleteFeature(f.id);
   $('#objCenter').onclick = () => centerOn(f);
@@ -2313,6 +2464,7 @@ function bindPanel(f) {
 function centerOn(f) {
   const l = layerById(f.layerId); if (l && !l.visible) { l.visible = true; syncGroups(); renderLayers(); }
   if (f.latlng) map.panTo(f.latlng);
+  else if (f.type === 'plume') map.fitBounds(L.latLngBounds(plumeGeom(f).bands[0]), { padding: [60, 60] });
   else if (f.center) map.fitBounds(L.latLng(f.center).toBounds(Math.max(...f.radii) * 2.4));
   else map.fitBounds(L.latLngBounds(f.latlngs), { padding: [60, 60], maxZoom: 18 });
 }
@@ -2322,6 +2474,7 @@ function featIconMini(f) {
   if (f.type === 'icon') return iconSVG(iconDef(f), 16);
   const c = f.color || '#333';
   if (f.type === 'zone') return `<span class="dot" style="border:2px dashed ${c};border-radius:50%"></span>`;
+  if (f.type === 'plume') return `<span class="dot" style="background:linear-gradient(90deg,${c},transparent);border-radius:2px 8px 8px 2px"></span>`;
   if (f.type === 'line') return `<span class="dot" style="background:${c};height:3px;border-radius:2px"></span>`;
   if (f.type === 'text') return `<span class="dot" style="border:2px solid ${c};background:#fff"></span>`;
   return `<span class="dot" style="background:${c};opacity:.75;${f.dash ? `outline:2px dashed ${c};outline-offset:-2px;background:transparent` : ''}"></span>`;
@@ -2340,7 +2493,13 @@ function renderLayers() {
     </div>`;
   }
   h += `<div class="btns"><button class="btn" id="layerAdd">+ Nytt lager</button></div>`;
+  const G = state.grid;
+  h += `<h4 style="margin-top:20px">Rutnät</h4><label class="info" style="display:flex;gap:7px;align-items:center;cursor:pointer"><input type="checkbox" id="gridOn" ${G.on ? 'checked' : ''}> Visa rutnät (A1, B2 …) för att ange platser i samband</label>`;
+  if (G.on) h += fld('Rutstorlek', seg('_grid', G.size, [[100, '100 m'], [250, '250 m'], [500, '500 m'], [1000, '1 km']])) + `<div class="btns" style="margin-top:0"><button class="btn small" id="gridHere">Börja rutnätet uppe till vänster i kartvyn</button></div><div class="muted" style="margin-top:6px">${GRID_COLS} kolumner (A–Z) × ${GRID_ROWS} rader. Skriv t.ex. ”C4” i sökrutan för att gå till en ruta. Rutnätet följer med i exporten och sparas med lägesbilden.</div>`;
   p.innerHTML = h;
+  $('#gridOn').onchange = e => { state.grid.on = e.target.checked; drawGrid(); renderLayers(); addLog(state.grid.on ? `Visade rutnät (${state.grid.size} m)` : 'Dolde rutnätet'); setDirty(true); scheduleAutosave(); };
+  p.querySelectorAll('[data-segprop="_grid"] button').forEach(b => b.onclick = () => { state.grid.size = +b.dataset.v; drawGrid(); renderLayers(); addLog(`Ändrade rutstorlek till ${state.grid.size} m`); setDirty(true); scheduleAutosave(); });
+  const gh = $('#gridHere'); if (gh) gh.onclick = () => { const ll = map.containerPointToLatLng([40, 40]); state.grid.origin = [ll.lat, ll.lng]; drawGrid(); addLog('Flyttade rutnätets startpunkt'); setDirty(true); scheduleAutosave(); };
   p.querySelectorAll('.layer').forEach(el => {
     const l = layerById(el.dataset.id);
     el.querySelector('input').onchange = e => { l.visible = e.target.checked; syncGroups(); if (!l.visible && featById(selectedId)?.layerId === l.id) select(null); commit((l.visible ? 'Visade' : 'Dolde') + ' lagret ' + l.name); };
@@ -2364,6 +2523,72 @@ function renderLayers() {
   $('#layerAdd').onclick = () => { const n = prompt('Namn på det nya lagret:', 'Nytt lager'); if (!n || !n.trim()) return; const l = { id: 'l' + uid(), name: n.trim(), visible: true }; state.layers.push(l); state.activeLayer = l.id; syncGroups(); commit('Skapade lagret ' + l.name); };
 }
 
+/* ---------------- Vind: hämta, visa, panel ---------------- */
+async function fetchWind(ll, quiet) {
+  ll = ll || [map.getCenter().lat, map.getCenter().lng];
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${ll[0].toFixed(4)}&longitude=${ll[1].toFixed(4)}&current=wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&forecast_hours=12&wind_speed_unit=ms&timezone=Europe%2FStockholm`;
+  try {
+    $('#windStatus') && ($('#windStatus').textContent = 'Hämtar vind…');
+    const r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json(); const c = j.current;
+    const fc = j.hourly.time.map((t, i) => ({ t, dir: j.hourly.wind_direction_10m[i], speed: j.hourly.wind_speed_10m[i], gust: j.hourly.wind_gusts_10m[i] }));
+    setWind({ dir: c.wind_direction_10m, speed: c.wind_speed_10m, gust: c.wind_gusts_10m, time: c.time, source: 'Open-Meteo (prognosmodell)', at: ll, forecast: fc });
+  } catch (e) {
+    if (!quiet) toast('Kunde inte hämta vinddata (' + e.message + '). Ange vinden manuellt under fliken Vind.', true);
+    else toast('Vinddata kunde inte hämtas. Ange vinden manuellt under fliken Vind.', true);
+    renderWind();
+  }
+}
+function setWind(w, manual) {
+  if (blockedByView()) return;
+  const prev = state.wind;
+  state.wind = { ...(prev || {}), ...w };
+  if (manual) { state.wind.source = 'Manuellt angiven'; state.wind.time = nowLocal(); }
+  const n = state.features.filter(f => f.type === 'plume' && f.follow);
+  n.forEach(f => { f.dirFrom = Math.round(state.wind.dir); f.speed = state.wind.speed; if (f.spreadAuto !== false) f.spread = autoSpread(f.speed); renderFeature(f); });
+  commit(`Vind: ${fmtMs(state.wind.speed)}${state.wind.gust ? ' (byar ' + fmtMs(state.wind.gust) + ')' : ''} från ${compass(state.wind.dir)} (${Math.round(state.wind.dir)}°), ${state.wind.source}` + (n.length ? ` – ${n.length} rökspridning${n.length > 1 ? 'ar' : ''} uppdaterad${n.length > 1 ? 'e' : ''}` : ''));
+  renderWind(); if (selectedId) renderPanel();
+}
+const WindCtl = L.Control.extend({
+  options: { position: 'topright' },
+  onAdd() { const d = L.DomUtil.create('div', 'lb-wind'); d.title = 'Vind – klicka för detaljer'; L.DomEvent.disableClickPropagation(d); d.onclick = () => showTab('wind'); this._d = d; return d; }
+});
+const windCtl = new WindCtl().addTo(map);
+function windWidgetHTML(w) {
+  if (!w) return `<div class="wc-empty">Vind<br><b>Hämta</b></div>`;
+  const to = (w.dir + 180) % 360;
+  return `<svg viewBox="-30 -30 60 60" width="58" height="58"><circle r="27" fill="#fff" stroke="#c9d0d9"/>${['N', 'O', 'S', 'V'].map((c, i) => `<text x="${Math.sin(i * Math.PI / 2) * 20}" y="${-Math.cos(i * Math.PI / 2) * 20}" dy=".35em" text-anchor="middle" font-size="8" font-weight="700" fill="#8a95a3">${c}</text>`).join('')}<g transform="rotate(${to})"><path d="M0,-21 L7,-6 L2,-8 L2,19 L-2,19 L-2,-8 L-7,-6 Z" fill="#1565c0" stroke="#fff" stroke-width="1"/></g></svg><div class="wc-txt"><b>${fmtMs(w.speed)}</b><span>från ${compass(w.dir)}</span>${w.gust ? `<span>byar ${fmtMs(w.gust)}</span>` : ''}</div>`;
+}
+function renderWind() {
+  const w = state.wind;
+  if (windCtl._d) { windCtl._d.innerHTML = windWidgetHTML(w); windCtl._d.style.display = state.showWind === false ? 'none' : ''; }
+  const p = $('#pane-wind'); if (!p) return;
+  let h = `<h3>Vind</h3>`;
+  if (w) {
+    h += `<div class="windnow">${windWidgetHTML(w).replace(/<div class="wc-txt">[\s\S]*$/, '')}<div><div><b>${fmtMs(w.speed)}</b> från <b>${compass(w.dir)}</b> (${Math.round(w.dir)}°)</div>${w.gust ? `<div>Byar ${fmtMs(w.gust)}</div>` : ''}<div class="muted">${esc(w.source || '')}<br>${w.time ? fmtTime(w.time) : ''}</div></div></div>`;
+  } else h += `<div class="info">Ingen vind angiven ännu.</div>`;
+  h += `<div class="btns"><button class="btn" id="windFetch">Hämta aktuell vind för kartans mitt</button></div><div class="muted" id="windStatus" style="margin:4px 0 10px"></div>`;
+  h += `<h4>Ange vinden manuellt</h4><div class="info" style="margin-bottom:8px">Använd gärna räddningstjänstens observation på plats – den är bättre än en prognos.</div>`;
+  h += fld('Blåser från', `<div class="compass8">${['N', 'NO', 'O', 'SO', 'S', 'SV', 'V', 'NV'].map((c, i) => `<button data-wdir="${i * 45}" class="${w && Math.round(w.dir) === i * 45 ? 'on' : ''}">${c}</button>`).join('')}</div>`);
+  h += `<div class="row"><label class="fld" style="flex:1"><span>Riktning (°)</span><input type="number" id="wDir" min="0" max="359" value="${w ? Math.round(w.dir) : ''}"></label><label class="fld" style="flex:1"><span>Medelvind (m/s)</span><input type="number" id="wSpd" min="0" step="0.5" value="${w ? w.speed : ''}"></label><label class="fld" style="flex:1"><span>Byar (m/s)</span><input type="number" id="wGst" min="0" step="0.5" value="${w && w.gust ? w.gust : ''}"></label></div>`;
+  h += `<div class="btns" style="margin-top:0"><button class="btn" id="wApply">Använd</button></div>`;
+  if (w && w.forecast && w.forecast.length) {
+    h += `<h4>Prognos kommande timmar</h4><div class="info" style="margin-bottom:6px">Klicka på en rad för att använda den vinden, t.ex. för att se hur röken sprids om vinden vrider.</div><table class="fc"><tr><th>Tid</th><th>Från</th><th>Medel</th><th>Byar</th></tr>${w.forecast.map((r, i) => `<tr data-fc="${i}"><td>${r.t.slice(11, 16)}</td><td><span class="fcarrow" style="transform:rotate(${(r.dir + 180) % 360}deg)">↑</span> ${compass(r.dir)}</td><td>${fmtMs(r.speed)}</td><td>${fmtMs(r.gust)}</td></tr>`).join('')}</table>`;
+  }
+  h += `<label class="info" style="display:flex;gap:7px;align-items:center;margin-top:12px;cursor:pointer"><input type="checkbox" id="wShow" ${state.showWind === false ? '' : 'checked'}> Visa vindrosen på kartan och i exporten</label>`;
+  h += `<div class="muted" style="margin-top:8px">Prognosdata från Open-Meteo (open-meteo.com), vind på 10 m höjd. Lokala variationer kring byggnader och terräng förekommer.</div>`;
+  p.innerHTML = h;
+  $('#windFetch').onclick = () => fetchWind();
+  p.querySelectorAll('[data-wdir]').forEach(b => b.onclick = () => { $('#wDir').value = b.dataset.wdir; p.querySelectorAll('[data-wdir]').forEach(x => x.classList.toggle('on', x === b)); });
+  $('#wApply').onclick = () => {
+    const d = parseFloat($('#wDir').value), sp = parseFloat(String($('#wSpd').value).replace(',', '.')), g = parseFloat(String($('#wGst').value).replace(',', '.'));
+    if (!isFinite(d) || !isFinite(sp)) { toast('Fyll i riktning och medelvind.', true); return; }
+    setWind({ dir: ((d % 360) + 360) % 360, speed: sp, gust: isFinite(g) ? g : null, forecast: state.wind?.forecast }, true);
+  };
+  p.querySelectorAll('[data-fc]').forEach(tr => tr.onclick = () => { const r = w.forecast[+tr.dataset.fc]; setWind({ dir: r.dir, speed: r.speed, gust: r.gust, time: r.t, source: 'Open-Meteo, prognos för kl. ' + r.t.slice(11, 16) }); });
+  $('#wShow').onchange = e => { state.showWind = e.target.checked; renderWind(); scheduleAutosave(); };
+}
+
 /* ---------------- Sidopanel: Logg ---------------- */
 function renderLog() {
   const p = $('#pane-log');
@@ -2380,7 +2605,7 @@ function renderLog() {
 }
 
 /* ---------------- Metadata ---------------- */
-function renderMeta() { $('#metaTitle').value = state.meta.title || ''; $('#metaTime').value = state.meta.time || ''; $('#metaAuthor').value = state.meta.author || ''; document.title = (state.meta.title ? state.meta.title + ' – ' : '') + 'Lägesbild'; }
+function renderMeta() { const nb = $('#metaNo'); if (nb) nb.textContent = curNo(); $('#metaTitle').value = state.meta.title || ''; $('#metaTime').value = state.meta.time || ''; $('#metaAuthor').value = state.meta.author || ''; document.title = (state.meta.title ? state.meta.title + ' – ' : '') + 'Lägesbild'; }
 $('#metaTitle').oninput = e => { state.meta.title = e.target.value; document.title = (state.meta.title ? state.meta.title + ' – ' : '') + 'Lägesbild'; setDirty(true); scheduleAutosave(); };
 $('#metaTime').oninput = e => { state.meta.time = e.target.value; setDirty(true); scheduleAutosave(); };
 $('#metaAuthor').oninput = e => { state.meta.author = e.target.value; localStorage.setItem('lb-author', e.target.value); setDirty(true); scheduleAutosave(); };
@@ -2391,11 +2616,11 @@ $('#btnNow').onclick = () => { state.meta.time = nowLocal(); $('#metaTime').valu
 function setDirty(d) {
   dirty = d; const el = $('#saveState');
   el.classList.toggle('dirty', d);
-  el.textContent = d ? (fileName ? `Ej sparad till ${fileName}` : 'Ej sparad till fil') : (fileName ? `Sparad: ${fileName}` : '');
+  el.textContent = d ? '● Ej sparad till fil' : (fileName ? '✓ Sparad' : ''); el.title = fileName || '';
 }
 let asTimer = null;
 function scheduleAutosave() { clearTimeout(asTimer); asTimer = setTimeout(autosave, 400); }
-function serialize() { return { ...state, view: { center: [map.getCenter().lat, map.getCenter().lng], zoom: map.getZoom() }, savedAt: new Date().toISOString() }; }
+function serialize() { const base = viewing ? { ...state, ...viewing.live, meta: { ...state.meta, ...viewing.live.meta } } : state; return { ...base, view: { center: [map.getCenter().lat, map.getCenter().lng], zoom: map.getZoom() }, savedAt: new Date().toISOString() }; }
 function autosave() { try { localStorage.setItem('lagesbild-autosave', JSON.stringify({ ...serialize(), _fileName: fileName, _dirty: dirty })); } catch (e) { console.warn('Autospar misslyckades', e); } }
 const safeName = s => String(s || '').replace(/[^\p{L}\p{N} ._-]+/gu, ' ').replace(/\s+/g, ' ').trim();
 function exportName(ext) {
@@ -2422,8 +2647,13 @@ function loadData(obj, name) {
   if (!state.layers || !state.layers.length) state.layers = defaultLayers();
   if (!layerById(state.activeLayer)) state.activeLayer = state.layers[0].id;
   state.log = state.log || [];
+  state.report = { lage: '', atgarder: '', prognos: '', behov: '', ...(state.report || {}) };
+  state.versions = state.versions || [];
+  state.grid = { on: false, size: 250, origin: null, ...(state.grid || {}) };
+  state.meta.no = state.meta.no || (state.versions.length + 1);
+  viewing = null; updateViewBanner && updateViewBanner();
   undoStack = []; prevSnap = snap();
-  syncGroups(); renderAll(); renderMeta(); renderLayers(); renderLog(); renderPanel();
+  syncGroups(); renderAll(); renderMeta(); renderLayers(); renderLog(); renderPanel(); renderWind(); renderReport(); drawGrid();
   setBasemap(state.basemap || 'osm', true);
   if (obj.view) map.setView(obj.view.center, obj.view.zoom);
   fileName = name || ''; setDirty(false);
@@ -2515,7 +2745,7 @@ async function renderCanvas() {
   ctx.fillStyle = '#1f2a37'; ctx.fillRect(0, 0, W, HEAD);
   ctx.fillStyle = '#e53935'; ctx.beginPath(); ctx.arc(22, 25, 6, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#fff'; ctx.font = '700 20px Segoe UI, Arial'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-  ctx.fillText('LÄGESBILD' + (state.meta.title ? ' – ' + state.meta.title : ''), 36, 25);
+  ctx.fillText('LÄGESBILD ' + curNo() + (state.meta.title ? ' – ' + state.meta.title : ''), 36, 25);
   ctx.fillStyle = '#c9d3df'; ctx.font = '13px Segoe UI, Arial';
   ctx.fillText(`Lägesbild per ${fmtTime(state.meta.time)}${state.meta.author ? '   ·   Upprättad av ' + state.meta.author : ''}`, 36, 49);
   ctx.textAlign = 'right'; ctx.font = '11.5px Segoe UI, Arial'; ctx.fillStyle = '#9fb0c4';
@@ -2526,8 +2756,16 @@ async function renderCanvas() {
   const tiles = await drawTiles(W, H, S);
   if (tiles) ctx.drawImage(tiles, 0, 0, W, H);
   const P = ll => map.latLngToContainerPoint(L.latLng(ll));
+  const gg = gridGeometry();
+  if (gg) {
+    ctx.strokeStyle = 'rgba(29,36,48,.45)'; ctx.lineWidth = 1;
+    gg.lines.forEach(l => { const a = P(l[0]), b = P(l[1]); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); });
+    const fs = gg.pxCell > 70 ? 13 : gg.pxCell > 40 ? 11 : 9.5;
+    gg.labels.forEach(l => { const p = P(l.ll); haloText(ctx, l.t, p.x + 4, p.y + 4, 'rgba(29,36,48,.75)', `700 ${fs}px Segoe UI, Arial`, 'left', 'top'); });
+    gg.edge.forEach(l => { const p = P(l.ll); haloText(ctx, l.t, p.x + (l.pos === 'left' ? -4 : 0), p.y + (l.pos === 'top' ? -4 : 0), 'rgba(29,36,48,.8)', '700 10px Segoe UI, Arial', l.pos === 'left' ? 'right' : 'center', l.pos === 'top' ? 'bottom' : 'middle'); });
+  }
   const vis = f => layerById(f.layerId)?.visible;
-  const order = { polygon: 0, zone: 1, line: 2, icon: 3, text: 4 };
+  const order = { polygon: 0, plume: 1, zone: 1, line: 2, icon: 3, text: 4 };
   const feats = state.features.filter(vis).sort((a, b) => order[a.type] - order[b.type]);
   const labelsLater = [];
   for (const f of feats) {
@@ -2536,6 +2774,15 @@ async function renderCanvas() {
       ctx.fillStyle = hexA(f.color, f.fillOpacity); ctx.fill();
       ctx.setLineDash(f.dash ? [11, 7] : []); ctx.lineWidth = 3; ctx.strokeStyle = f.color; ctx.lineJoin = 'round'; ctx.stroke(); ctx.setLineDash([]);
       if (f.label && rendered[f.id]) { const c = P(rendered[f.id].getCenter()); labelsLater.push(() => boxText(ctx, f.label, c.x, c.y, { font: '700 12.5px Segoe UI, Arial', border: null, bg: 'rgba(255,255,255,.88)' })); }
+    }
+    else if (f.type === 'plume') {
+      const g = plumeGeom(f);
+      g.bands.forEach((pts, i) => { const q = pts.map(P); ctx.beginPath(); q.forEach((p, j) => j ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath(); ctx.fillStyle = hexA(f.color, 0.13); ctx.fill(); if (i === 0) { ctx.setLineDash([8, 6]); ctx.lineWidth = 2; ctx.strokeStyle = f.color; ctx.lineJoin = 'round'; ctx.stroke(); ctx.setLineDash([]); } });
+      const c = P(f.center), sh = P(g.shaft), tp = P(g.tip);
+      ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(sh.x, sh.y); ctx.setLineDash([2, 7]); ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.strokeStyle = hexA(f.color, .85); ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(c.x, c.y, 6, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = f.color; ctx.stroke();
+      const lp = P(g.lbl); const t2 = `${fmtDist(f.length)} · vind ${f.speed != null ? fmtMs(f.speed) + ' ' : ''}från ${compass(f.dirFrom)}`;
+      labelsLater.push(() => { ctx.font = '600 11px Segoe UI, Arial'; const tw = Math.max(ctx.measureText(t2).width, 80); const dx = Math.sin(g.to * Math.PI / 180), dy = -Math.cos(g.to * Math.PI / 180); const cx = lp.x + dx * tw / 2, cy = lp.y + dy * 18; haloText(ctx, f.label || 'Rökspridning', cx, cy - 7, f.color, '700 12.5px Segoe UI, Arial'); haloText(ctx, t2, cx, cy + 8, f.color, '600 11px Segoe UI, Arial'); });
     }
     else if (f.type === 'zone') {
       const c = P(f.center);
@@ -2579,6 +2826,20 @@ async function renderCanvas() {
       lines.forEach((l, i) => { const y = p.y - h / 2 + 6 + lh * (i + 0.5); if (f.bg === false) haloText(ctx, l, p.x, y, f.color, `600 ${fs}px Segoe UI, Arial`); else { ctx.fillStyle = f.color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(l, p.x, y); } });
     }
   }
+  // Vindros
+  if (state.wind && state.showWind !== false) {
+    const w = state.wind, to = (w.dir + 180) % 360;
+    ctx.save(); const bx = W - 196, by = 10;
+    ctx.fillStyle = 'rgba(255,255,255,.93)'; ctx.shadowColor = 'rgba(0,0,0,.2)'; ctx.shadowBlur = 5; roundRect(ctx, bx, by, 132, 50, 8); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.translate(bx + 25, by + 25); ctx.rotate(to * Math.PI / 180);
+    ctx.beginPath(); ctx.moveTo(0, -19); ctx.lineTo(7, -5); ctx.lineTo(2, -7); ctx.lineTo(2, 17); ctx.lineTo(-2, 17); ctx.lineTo(-2, -7); ctx.lineTo(-7, -5); ctx.closePath(); ctx.fillStyle = '#1565c0'; ctx.fill();
+    ctx.setTransform(S, 0, 0, S, 0, HEAD * S);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#1d2430';
+    ctx.font = '700 13px Segoe UI, Arial'; ctx.fillText(`${fmtMs(w.speed)} från ${compass(w.dir)}`, bx + 52, by + 16);
+    ctx.font = '11px Segoe UI, Arial'; ctx.fillStyle = '#5f6b7a'; ctx.fillText(w.gust ? `Byar ${fmtMs(w.gust)}` : 'Vind', bx + 52, by + 31);
+    ctx.fillText(w.time ? 'kl. ' + String(w.time).slice(11, 16) : '', bx + 52, by + 43);
+    ctx.restore();
+  }
   // Norrpil
   ctx.save(); ctx.translate(W - 34, 34);
   ctx.beginPath(); ctx.arc(0, 0, 20, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,.3)'; ctx.lineWidth = 1; ctx.stroke();
@@ -2601,6 +2862,7 @@ async function renderCanvas() {
   for (const f of feats) {
     if (f.type === 'icon') { const d = iconDef(f); const key = 'i' + d.id + (d.custom ? d.text + d.bg + d.shape : ''); if (seen.has(key)) continue; seen.add(key); leg.push({ kind: 'icon', d, name: d.custom ? (f.label || d.text) : d.name }); }
     else if (f.type === 'polygon' && f.label) { const key = 'p' + f.label + f.color; if (seen.has(key)) continue; seen.add(key); leg.push({ kind: 'poly', f, name: f.label }); }
+    else if (f.type === 'plume') { const key = 'r' + f.color + f.label; if (seen.has(key)) continue; seen.add(key); leg.push({ kind: 'plume', f, name: f.label || 'Rökspridning' }); }
     else if (f.type === 'zone') { const key = 'z' + f.radii.join() + f.color + f.label; if (seen.has(key)) continue; seen.add(key); leg.push({ kind: 'zone', f, name: (f.label ? f.label + ' ' : 'Zon ') + f.radii.join('/') + ' m' }); }
     else if (f.type === 'line' && f.label) { const key = 'l' + f.label + f.color; if (seen.has(key)) continue; seen.add(key); leg.push({ kind: 'line', f, name: f.label }); }
   }
@@ -2615,6 +2877,7 @@ async function renderCanvas() {
       const it = items[i]; const y = by + 30 + i * rowH + rowH / 2 - 2; const ix = bx + 10;
       if (it.kind === 'icon') { const im = await svgImage(iconSVG(it.d, 36)); if (im) ctx.drawImage(im, ix, y - 9, 18, 18); }
       else if (it.kind === 'poly') { ctx.fillStyle = hexA(it.f.color, Math.max(.15, it.f.fillOpacity)); ctx.fillRect(ix, y - 7, 18, 14); ctx.setLineDash(it.f.dash ? [4, 3] : []); ctx.strokeStyle = it.f.color; ctx.lineWidth = 2; ctx.strokeRect(ix, y - 7, 18, 14); ctx.setLineDash([]); }
+      else if (it.kind === 'plume') { ctx.beginPath(); ctx.moveTo(ix, y); ctx.lineTo(ix + 18, y - 7); ctx.lineTo(ix + 18, y + 7); ctx.closePath(); ctx.fillStyle = hexA(it.f.color, .35); ctx.fill(); ctx.strokeStyle = it.f.color; ctx.lineWidth = 1.5; ctx.stroke(); }
       else if (it.kind === 'zone') { ctx.beginPath(); ctx.arc(ix + 9, y, 8, 0, Math.PI * 2); ctx.setLineDash([3, 2]); ctx.strokeStyle = it.f.color; ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]); }
       else if (it.kind === 'line') { ctx.beginPath(); ctx.moveTo(ix, y); ctx.lineTo(ix + 18, y); ctx.strokeStyle = it.f.color; ctx.lineWidth = 4; ctx.stroke(); }
       ctx.fillStyle = it.kind === 'note' ? '#b71c1c' : '#1d2430'; ctx.font = '12px Segoe UI, Arial'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
@@ -2657,12 +2920,12 @@ $('#btnPdf').onclick = () => withBusy('PDF-exporten', async () => {
   const vis = f => layerById(f.layerId)?.visible;
   const rows = []; for (const l of state.layers) for (const f of state.features.filter(f => f.layerId === l.id && vis(f))) {
     let extra = '';
-    if (f.type === 'polygon') extra = ` (${fmtArea(polyArea(f.latlngs))})`; else if (f.type === 'line') extra = ` (${fmtDist(lineLength(f.latlngs))})`;
-    const pos = f.latlng || f.center; const posTxt = pos ? fmtSweref(pos[0], pos[1]) : '';
+    if (f.type === 'polygon') extra = ` (${fmtArea(polyArea(f.latlngs))})`; else if (f.type === 'plume') extra = ` (${fmtDist(f.length)} mot ${compass((f.dirFrom + 180) % 360)}, vind ${f.speed != null ? fmtMs(f.speed) + ' ' : ''}från ${compass(f.dirFrom)})`; else if (f.type === 'line') extra = ` (${fmtDist(lineLength(f.latlngs))})`;
+    const pos = f.latlng || f.center; const cell = pos && state.grid.on ? gridCell(pos[0], pos[1]) : null; const posTxt = pos ? fmtSweref(pos[0], pos[1]) + (cell ? ` (ruta ${cell})` : '') : '';
     rows.push([l.name, typeName(f), ((f.type === 'text' ? f.text : f.label) || '') + extra, posTxt, f.comment || '']);
   }
   let y = 0;
-  const header = (title) => { doc.addPage(); doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.text(title, M, 16); doc.setFontSize(9); doc.setFont('helvetica', 'normal'); doc.setTextColor(90); doc.text(`${state.meta.title || 'Lägesbild'} – lägesbild per ${fmtTime(state.meta.time)}`, M, 22); doc.setTextColor(0); y = 30; };
+  const header = (title) => { doc.addPage(); doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.text(title, M, 16); doc.setFontSize(9); doc.setFont('helvetica', 'normal'); doc.setTextColor(90); doc.text(`${state.meta.title || 'Lägesbild'} – lägesbild ${curNo()} per ${fmtTime(state.meta.time)}`, M, 22); doc.setTextColor(0); y = 30; };
   const table = (cols, data) => {
     const drawHead = () => { doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setFillColor(232, 236, 241); doc.rect(M, y - 4.5, PW - 2 * M, 7, 'F'); let x = M + 2; cols.forEach(c => { doc.text(c[0], x, y); x += c[1]; }); y += 6; doc.setFont('helvetica', 'normal'); };
     drawHead();
@@ -2674,6 +2937,20 @@ $('#btnPdf').onclick = () => withBusy('PDF-exporten', async () => {
       y += rh; doc.setDrawColor(225); doc.line(M, y - 3.2, PW - M, y - 3.2);
     }
   };
+  const R = state.report || {};
+  const rsec = [['Läge', R.lage], ['Vidtagna åtgärder', R.atgarder], ['Prognos', R.prognos], ['Behov', R.behov]].filter(x => x[1] && x[1].trim());
+  if (rsec.length || state.wind) {
+    header('Lägesrapport – lägesbild ' + curNo());
+    if (state.wind) { doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.text(`Vind: ${fmtMs(state.wind.speed)}${state.wind.gust ? ' (byar ' + fmtMs(state.wind.gust) + ')' : ''} från ${compass(state.wind.dir)} (${Math.round(state.wind.dir)}°) – ${state.wind.source || ''}${state.wind.time ? ', ' + fmtTime(state.wind.time) : ''}`, M, y); y += 8; }
+    for (const [hd, tx] of rsec) {
+      const lines = doc.splitTextToSize(tx.trim(), PW - 2 * M);
+      if (y + 8 + lines.length * 4.6 > PH - 12) { doc.addPage(); y = 18; }
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.text(hd, M, y); y += 5.5;
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
+      for (const ln of lines) { if (y > PH - 12) { doc.addPage(); y = 18; } doc.text(ln, M, y); y += 4.6; }
+      y += 4;
+    }
+  }
   if (rows.length) { header('Objekt på kartan'); table([['Lager', 40], ['Typ', 42], ['Etikett / text', 70], ['Position (SWEREF 99 TM)', 48], ['Kommentar', 77]], rows); }
   if (state.log.length) {
     header('Händelselogg');
@@ -2686,6 +2963,131 @@ $('#btnPdf').onclick = () => withBusy('PDF-exporten', async () => {
   if (!tilesOk) toast('Kartbakgrunden kunde inte tas med (kartservern tillåter det inte). Byt karta längst ner till höger och försök igen.', true);
 });
 
+/* ---------------- Rutnät (SWEREF 99 TM, kvadratiska rutor) ---------------- */
+const GRID_COLS = 26, GRID_ROWS = 30;
+const colName = i => String.fromCharCode(65 + i);
+const gridLayer = L.layerGroup().addTo(map);
+// Rutnätet läggs i lokala meter från startpunkten, rakt mot kartans norr
+const KLAT = 110574;
+function gridOrigin() { const g = state.grid; return g.origin ? { lat: g.origin[0], lng: g.origin[1], klng: 111320 * Math.cos(g.origin[0] * Math.PI / 180) } : null; }
+const gToLL = (o, dn, de) => [o.lat - dn / KLAT, o.lng + de / o.klng]; // dn = meter söderut, de = meter österut
+function gridCell(lat, lng) {
+  const o = gridOrigin(); if (!o) return null; const sz = state.grid.size;
+  const i = Math.floor((lng - o.lng) * o.klng / sz), j = Math.floor((o.lat - lat) * KLAT / sz);
+  return i >= 0 && i < GRID_COLS && j >= 0 && j < GRID_ROWS ? colName(i) + (j + 1) : null;
+}
+function gridCellCenter(q) {
+  const m = String(q).trim().toUpperCase().match(/^([A-Z])\s?(\d{1,2})$/); if (!m) return null;
+  const i = m[1].charCodeAt(0) - 65, j = +m[2] - 1; if (i >= GRID_COLS || j < 0 || j >= GRID_ROWS) return null;
+  const o = gridOrigin(); const sz = state.grid.size; return gToLL(o, (j + 0.5) * sz, (i + 0.5) * sz);
+}
+function gridGeometry() {
+  const o = gridOrigin(); if (!o || !state.grid.on) return null; const sz = state.grid.size;
+  const pxCell = map.latLngToContainerPoint(gToLL(o, 0, 0)).distanceTo(map.latLngToContainerPoint(gToLL(o, 0, sz)));
+  const lines = [], labels = [], edge = [];
+  for (let i = 0; i <= GRID_COLS; i++) lines.push([gToLL(o, 0, i * sz), gToLL(o, GRID_ROWS * sz, i * sz)]);
+  for (let j = 0; j <= GRID_ROWS; j++) lines.push([gToLL(o, j * sz, 0), gToLL(o, j * sz, GRID_COLS * sz)]);
+  const b = map.getBounds().pad(0.05);
+  if (pxCell >= 26) for (let i = 0; i < GRID_COLS; i++) for (let j = 0; j < GRID_ROWS; j++) { const ll = gToLL(o, j * sz, i * sz); if (b.contains(ll)) labels.push({ ll, t: colName(i) + (j + 1) }); }
+  if (pxCell < 26 && pxCell >= 9) { for (let i = 0; i < GRID_COLS; i++) edge.push({ ll: gToLL(o, 0, (i + 0.5) * sz), t: colName(i), pos: 'top' }); for (let j = 0; j < GRID_ROWS; j++) edge.push({ ll: gToLL(o, (j + 0.5) * sz, 0), t: String(j + 1), pos: 'left' }); }
+  return { lines, labels, edge, pxCell };
+}
+function drawGrid() {
+  gridLayer.clearLayers();
+  if (state.grid.on && !state.grid.origin) { const nw = map.getBounds().getNorthWest(); const ne = map.containerPointToLatLng([40, 40]); state.grid.origin = [ne.lat, ne.lng]; }
+  const g = gridGeometry(); if (!g) return;
+  g.lines.forEach(l => L.polyline(l, { color: '#1d2430', weight: 1, opacity: .45, interactive: false }).addTo(gridLayer));
+  const fs = g.pxCell > 70 ? 13 : g.pxCell > 40 ? 11 : 9.5;
+  g.labels.forEach(l => L.marker(l.ll, { interactive: false, keyboard: false, icon: L.divIcon({ className: 'lb-grid-lbl', iconSize: null, html: `<span style="font-size:${fs}px">${l.t}</span>` }) }).addTo(gridLayer));
+  g.edge.forEach(l => L.marker(l.ll, { interactive: false, keyboard: false, icon: L.divIcon({ className: 'lb-grid-edge ' + l.pos, iconSize: null, html: `<span>${l.t}</span>` }) }).addTo(gridLayer));
+}
+map.on('moveend', () => { if (state.grid.on) drawGrid(); });
+
+/* ---------------- Lägesrapport och versioner ---------------- */
+const curNo = () => viewing ? state.versions[viewing.idx].no : (state.meta.no || 1);
+const REPORT_FIELDS = [['lage', 'Läge', 'Vad har hänt, var, omfattning, drabbade'], ['atgarder', 'Vidtagna åtgärder', 'Vad har gjorts och av vem'], ['prognos', 'Prognos', 'Hur kan läget utvecklas närmaste timmarna/dygnet'], ['behov', 'Behov', 'Resurser, beslut eller stöd som behövs']];
+function renderReport() {
+  const p = $('#pane-report'); if (!p) return;
+  const R = state.report || {};
+  let h = `<h3>Lägesbild ${curNo()}${viewing ? ' <span class="vtag">äldre version</span>' : ''}</h3>`;
+  h += `<div class="info">Lägesbild per <b>${fmtTime(state.meta.time)}</b>. Texten följer med i PDF-exporten och visas i storbildsläget.</div>`;
+  for (const [k, lbl, ph] of REPORT_FIELDS) h += fld(lbl, `<textarea data-rep="${k}" rows="3" placeholder="${ph}" ${viewing ? 'disabled' : ''}>${esc(R[k] || '')}</textarea>`);
+  if (!viewing) h += `<div class="btns"><button class="btn primary-btn" id="verSave">Fastställ lägesbild ${state.meta.no}</button></div><div class="muted" style="margin-top:6px">Sparar en kopia av kartan och rapporten som den ser ut nu. Sedan fortsätter du arbeta på lägesbild ${state.meta.no + 1}.</div>`;
+  h += `<h4>Fastställda lägesbilder</h4>`;
+  if (!state.versions.length) h += `<div class="muted">Inga ännu.</div>`;
+  else h += `<div class="vers">${[...state.versions].map((v, i) => [v, i]).reverse().map(([v, i]) => `<div class="ver ${viewing && viewing.idx === i ? 'on' : ''}"><div><b>Lägesbild ${v.no}</b> <span class="muted">per ${fmtTime(v.time)}</span><div class="muted">${v.features.length} objekt${v.by ? ' · ' + esc(v.by) : ''}</div></div><div class="vbtns"><button class="btn small" data-vview="${i}">${viewing && viewing.idx === i ? 'Visas' : 'Visa'}</button><button class="btn small" data-vrest="${i}" title="Gör denna till aktuell lägesbild">Återställ</button></div></div>`).join('')}</div>`;
+  p.innerHTML = h;
+  p.querySelectorAll('[data-rep]').forEach(el => {
+    el.oninput = () => { state.report[el.dataset.rep] = el.value; setDirty(true); scheduleAutosave(); updatePresent(); };
+    el.onchange = () => addLog('Uppdaterade lägesrapporten: ' + REPORT_FIELDS.find(x => x[0] === el.dataset.rep)[1].toLowerCase());
+  });
+  const vs = $('#verSave'); if (vs) vs.onclick = saveVersion;
+  p.querySelectorAll('[data-vview]').forEach(b => b.onclick = () => viewVersion(+b.dataset.vview));
+  p.querySelectorAll('[data-vrest]').forEach(b => b.onclick = () => restoreVersion(+b.dataset.vrest));
+}
+function liveSnapshot() { return JSON.parse(JSON.stringify({ layers: state.layers, features: state.features, wind: state.wind || null, report: state.report, activeLayer: state.activeLayer, meta: { time: state.meta.time, no: state.meta.no } })); }
+function saveVersion() {
+  if (viewing) return;
+  const v = { ...liveSnapshot(), no: state.meta.no, time: state.meta.time, savedAt: new Date().toISOString(), by: user() };
+  delete v.meta; state.versions.push(v);
+  addLog(`Fastställde lägesbild ${v.no} (per ${fmtTime(v.time)})`, true);
+  state.meta.no++;
+  setDirty(true); scheduleAutosave(); renderReport(); renderMeta();
+  toast(`Lägesbild ${v.no} är fastställd. Du arbetar nu på lägesbild ${state.meta.no}.`);
+}
+function applyData(d) {
+  state.layers = d.layers; state.features = d.features; state.wind = d.wind; state.report = { ...d.report }; state.activeLayer = d.activeLayer;
+  if (d.meta) state.meta = { ...state.meta, ...d.meta };
+  select(null); syncGroups(); renderAll(); renderLayers(); renderWind(); renderReport(); renderMeta(); renderPanel(); updatePresent();
+}
+function viewVersion(i) {
+  if (viewing && viewing.idx === i) return;
+  if (!viewing) { setMode('select'); viewing = { idx: i, live: liveSnapshot() }; } else viewing.idx = i;
+  const v = state.versions[i];
+  applyData({ layers: v.layers, features: v.features, wind: v.wind, report: v.report, activeLayer: v.activeLayer, meta: { time: v.time } });
+  updateViewBanner(); setMode('select');
+}
+function exitView() {
+  if (!viewing) return; const live = viewing.live; viewing = null;
+  applyData(live); updateViewBanner(); setMode('select');
+}
+function restoreVersion(i) {
+  const v = state.versions[i];
+  if (!confirm(`Göra lägesbild ${v.no} till aktuell lägesbild? Det du ritat efter den ersätts (du kan ångra med Ctrl+Z).`)) return;
+  if (viewing) exitView();
+  applyData({ layers: JSON.parse(JSON.stringify(v.layers)), features: JSON.parse(JSON.stringify(v.features)), wind: v.wind, report: v.report, activeLayer: v.activeLayer });
+  commit(`Återställde innehållet från lägesbild ${v.no}`);
+}
+function updateViewBanner() {
+  const b = $('#viewBanner'); if (!b) return;
+  if (!viewing) { b.style.display = 'none'; document.body.classList.remove('viewing'); return; }
+  const v = state.versions[viewing.idx];
+  b.innerHTML = `Du tittar på <b>lägesbild ${v.no}</b> (per ${fmtTime(v.time)}) – skrivskyddad. Export tar med den här versionen. <button class="btn small" id="viewBack">Tillbaka till aktuell</button>`;
+  b.style.display = 'flex'; document.body.classList.add('viewing');
+  $('#viewBack').onclick = exitView;
+}
+
+/* ---------------- Storbildsläge ---------------- */
+function updatePresent() {
+  const bar = $('#presentBar'); if (!bar || !document.body.classList.contains('present')) return;
+  const w = state.wind;
+  bar.innerHTML = `<div class="pt"><b>LÄGESBILD ${curNo()}${state.meta.title ? ' – ' + esc(state.meta.title) : ''}</b><span>per ${fmtTime(state.meta.time)}${w ? ` · vind ${fmtMs(w.speed)} från ${compass(w.dir)}` : ''}</span></div><div class="pb"><button class="btn small" id="presRep">${state.showPresReport === false ? 'Visa rapport' : 'Dölj rapport'}</button><button class="btn small" id="presExit">Avsluta storbild (Esc)</button></div>`;
+  $('#presExit').onclick = () => setPresent(false);
+  $('#presRep').onclick = () => { state.showPresReport = state.showPresReport === false; updatePresent(); };
+  const R = state.report || {}; const rp = $('#presentReport');
+  const secs = REPORT_FIELDS.filter(([k]) => R[k] && R[k].trim());
+  rp.style.display = secs.length && state.showPresReport !== false ? '' : 'none';
+  rp.innerHTML = secs.map(([k, l]) => `<h4>${l}</h4><p>${esc(R[k])}</p>`).join('');
+  setTimeout(() => map.invalidateSize(), 50);
+}
+function setPresent(on) {
+  document.body.classList.toggle('present', on);
+  if (on) { setMode('select'); select(null); try { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => { }); } catch (e) { } updatePresent(); }
+  else { try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) { } }
+  setTimeout(() => map.invalidateSize(), 120);
+}
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('present')) setPresent(false); });
+
 /* ---------------- Tangentbord ---------------- */
 document.addEventListener('keydown', e => {
   const tag = (e.target.tagName || '').toLowerCase();
@@ -2695,14 +3097,16 @@ document.addEventListener('keydown', e => {
   if (typing) { if (e.key === 'Escape') e.target.blur(); return; }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); return; }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'Escape' && document.body.classList.contains('present')) { setPresent(false); return; }
   if (e.key === 'Escape') { if (mode === 'measure' && meas && !meas.done) { clearMeasure(); return; } setMode('select'); select(null); map.closePopup(); return; }
   if ((e.key === 'Delete' || e.key === 'Backspace') && selectedId) { e.preventDefault(); deleteFeature(selectedId); return; }
   if (e.key === 'Enter' && ['arrow', 'line', 'polygon'].includes(mode)) { try { const d = map.pm.Draw[mode === 'polygon' ? 'Polygon' : 'Line']; d._finishShape(); } catch (err) { } return; }
-  const k = { v: 'select', i: 'icon', t: 'text', p: 'arrow', l: 'line', o: 'polygon', r: 'rect', z: 'zone', m: 'measure' }[e.key.toLowerCase()];
+  const k = { v: 'select', i: 'icon', t: 'text', p: 'arrow', l: 'line', o: 'polygon', r: 'rect', z: 'zone', s: 'plume', m: 'measure' }[e.key.toLowerCase()];
   if (k) setMode(k);
 });
 $$('#tools button[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
 $('#btnUndo').onclick = undo;
+$('#btnPresent').onclick = () => setPresent(true);
 
 /* ---------------- Meddelanden ---------------- */
 function toast(msg, err) {
@@ -2717,7 +3121,7 @@ function toast(msg, err) {
     const raw = localStorage.getItem('lagesbild-autosave');
     if (raw) { const o = JSON.parse(raw); loadData(o, o._fileName || ''); setDirty(!!o._dirty); restored = true; if (o.features.length) toast('Fortsätter där du slutade senast.'); }
   } catch (e) { console.warn(e); }
-  if (!restored) { syncGroups(); prevSnap = snap(); setBasemap('osm', true); renderMeta(); renderLayers(); renderLog(); }
+  if (!restored) { syncGroups(); prevSnap = snap(); setBasemap('osm', true); renderMeta(); renderLayers(); renderLog(); renderWind(); renderReport(); drawGrid(); }
   if (!base) setBasemap(state.basemap || 'osm', true);
   setMode('select');
   $('#stZoom').textContent = map.getZoom();
