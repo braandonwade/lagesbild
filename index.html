@@ -2529,6 +2529,7 @@ async function fetchWind(ll, quiet) {
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${ll[0].toFixed(4)}&longitude=${ll[1].toFixed(4)}&current=wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&forecast_hours=12&wind_speed_unit=ms&timezone=Europe%2FStockholm`;
   try {
     $('#windStatus') && ($('#windStatus').textContent = 'Hämtar vind…');
+    if (windCtl._d && !state.wind) windCtl._d.innerHTML = '<div class="wc-empty">Hämtar vind…</div>';
     const r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status);
     const j = await r.json(); const c = j.current;
     const fc = j.hourly.time.map((t, i) => ({ t, dir: j.hourly.wind_direction_10m[i], speed: j.hourly.wind_speed_10m[i], gust: j.hourly.wind_gusts_10m[i] }));
@@ -2537,7 +2538,9 @@ async function fetchWind(ll, quiet) {
     if (!quiet) toast('Kunde inte hämta vinddata (' + e.message + '). Ange vinden manuellt under fliken Vind.', true);
     else toast('Vinddata kunde inte hämtas. Ange vinden manuellt under fliken Vind.', true);
     renderWind();
+    return;
   }
+  toast(`Vind hämtad: ${fmtMs(state.wind.speed)} från ${compass(state.wind.dir)}.`);
 }
 function setWind(w, manual) {
   if (blockedByView()) return;
@@ -2551,11 +2554,11 @@ function setWind(w, manual) {
 }
 const WindCtl = L.Control.extend({
   options: { position: 'topright' },
-  onAdd() { const d = L.DomUtil.create('div', 'lb-wind'); d.title = 'Vind – klicka för detaljer'; L.DomEvent.disableClickPropagation(d); d.onclick = () => showTab('wind'); this._d = d; return d; }
+  onAdd() { const d = L.DomUtil.create('div', 'lb-wind'); d.title = 'Vind – klicka för detaljer'; L.DomEvent.disableClickPropagation(d); d.onclick = () => { showTab('wind'); if (!state.wind) fetchWind(); }; this._d = d; return d; }
 });
 const windCtl = new WindCtl().addTo(map);
 function windWidgetHTML(w) {
-  if (!w) return `<div class="wc-empty">Vind<br><b>Hämta</b></div>`;
+  if (!w) return `<div class="wc-empty">Vind<br><b>Klicka för att hämta</b></div>`;
   const to = (w.dir + 180) % 360;
   return `<svg viewBox="-30 -30 60 60" width="58" height="58"><circle r="27" fill="#fff" stroke="#c9d0d9"/>${['N', 'O', 'S', 'V'].map((c, i) => `<text x="${Math.sin(i * Math.PI / 2) * 20}" y="${-Math.cos(i * Math.PI / 2) * 20}" dy=".35em" text-anchor="middle" font-size="8" font-weight="700" fill="#8a95a3">${c}</text>`).join('')}<g transform="rotate(${to})"><path d="M0,-21 L7,-6 L2,-8 L2,19 L-2,19 L-2,-8 L-7,-6 Z" fill="#1565c0" stroke="#fff" stroke-width="1"/></g></svg><div class="wc-txt"><b>${fmtMs(w.speed)}</b><span>från ${compass(w.dir)}</span>${w.gust ? `<span>byar ${fmtMs(w.gust)}</span>` : ''}</div>`;
 }
